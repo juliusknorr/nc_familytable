@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, main-fork]
+    tags: ['fork-v*']
   pull_request:
 
 jobs:
@@ -102,3 +103,20 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -u kind:Test-Pass-123 -H 'OCS-APIREQUEST: true' -H 'Content-Type: application/json' -X POST $B/families/1/proposals/$PID/vote -d '{"uid":"admin"}')" = 403
           test "$(curl -s -o /dev/null -w '%{http_code}' -u admin:admin http://localhost:8080/index.php/apps/familytable/display/x)" = 404
           for t in apps/familytable/tests/api/test-*.sh; do echo "== $t"; bash "$t"; done
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/fork-v')
+    needs: [php, js, appinfo, nextcloud]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the package and attach it to a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          make dist
+          archive="build/familytable-${GITHUB_REF_NAME#fork-v}.tar.gz"
+          test -f "$archive" || { echo "::error::Tag $GITHUB_REF_NAME does not match the version in info.xml"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" "$archive" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md"

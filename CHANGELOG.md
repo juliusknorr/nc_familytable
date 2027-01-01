@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.100 (fork)
+
+Familytable 0.8.0 plus the open pull requests:
+
+- Read German thousands separators in quantities ([#22](https://github.com/holger-dev/nc_familytable/pull/22))
+- API regression tests ([#23](https://github.com/holger-dev/nc_familytable/pull/23))
+- Count repeated requests once ([#24](https://github.com/holger-dev/nc_familytable/pull/24))
+- Keep merged amounts when a dish is cancelled ([#25](https://github.com/holger-dev/nc_familytable/pull/25))
+- Send existing items to Groceries when linking a list ([#26](https://github.com/holger-dev/nc_familytable/pull/26))
+- Planning without voting ([#27](https://github.com/holger-dev/nc_familytable/pull/27))
+
 ## 0.8.0 – 2026-12-11
 
 - **Mehrere Gerichte pro Mahlzeit:** Klöße und Rotkraut getrennt, dazu eine eigene Beilage für die Kinder. Eltern nehmen weitere Vorschläge mit „Dazunehmen“ dazu oder tragen direkt „+ Weiteres Gericht“ ein und nehmen einzelne Gerichte mit ✕ wieder heraus. Kinder können auch für schon festgelegte Mahlzeiten noch etwas vorschlagen.

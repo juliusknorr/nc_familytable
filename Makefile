@@ -12,6 +12,8 @@ key ?= $(HOME)/.nextcloud/certificates/$(app_name).key
 dist: clean
 	mkdir -p $(build)/stage/$(app_name)
 	cp -r appinfo lib templates js css img CHANGELOG.md README.md LICENSE $(build)/stage/$(app_name)/
+	# Nextcloud skips store updates for apps with a .git folder, a store release would replace this fork
+	mkdir $(build)/stage/$(app_name)/.git
 	tar --owner=0 --group=0 --sort=name -czf $(archive) -C $(build)/stage $(app_name)
 	@echo "Erstellt: $(archive)"
 
